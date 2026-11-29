@@ -1,0 +1,58 @@
+# Virtual environments / Entornos virtuales
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Credentials / Credenciales
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE and notebooks
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Local data / Datos locales
+data/
+
+# Logs and backups
+logs/
+*.log
+*.tmp
+*.bak
+
+# Trained models
+*.pkl
+*.joblib
+
+# Third-party graphical assets
+assets/clubs/
+assets/players/
+assets/brand/
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.webp
+assets/**/*.svg
+
+# Local environment snapshot
+dependencias_entorno.txt
+
+# Temporary archives
+*.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local image inventories
+assets/image_download_report.csv
+assets/inventario_imagenes.csv
