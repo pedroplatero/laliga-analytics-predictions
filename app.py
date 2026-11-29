@@ -4,6 +4,12 @@ from src.dashboard_ui import apply_style, matches, sidebar_brand
 
 st.set_page_config(page_title="LaLiga Analytics", page_icon="⚽", layout="wide")
 apply_style()
+from pathlib import Path
+
+if not (Path(__file__).resolve().parent / "data" / "processed" / "matches_current.csv").exists():
+    from src.public_openfootball import render
+    render()
+    st.stop()
 
 page = st.navigation([
         st.Page("pages/01_inicio.py", title="Vista general", icon=":material/dashboard:", default=True),
