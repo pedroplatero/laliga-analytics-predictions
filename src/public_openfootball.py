@@ -13,7 +13,8 @@ def load_open_matches():
     r.raise_for_status()
     records = []
     for match in r.json()['matches']:
-        ft = (match.get('score') or {}).get('ft')
+        score = match.get('score')
+        ft = score.get('ft') if isinstance(score, dict) else None
         played = isinstance(ft, list) and len(ft) == 2 and all(isinstance(v, int) for v in ft)
         records.append(dict(jornada=match.get('round', ''), fecha=match['date'], local=match['team1'], visitante=match['team2'], goles_local=ft[0] if played else None, goles_visitante=ft[1] if played else None, disputado=played))
     df = pd.DataFrame(records)
