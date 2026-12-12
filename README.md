@@ -8,16 +8,21 @@
 
 An independent end-to-end football analytics project that combines historical match data, pre-match probability estimation, season simulation and an interactive dashboard. The objective is to quantify uncertainty around match outcomes and final league standings, rather than produce deterministic predictions.
 
-The local V9 dashboard contains ten sections and is operated through a validated Windows update pipeline. The interface is in Spanish. Public hosting and redistribution clearance are pending.
+Developed as an independent portfolio project in the context of a Master's in Big Data, Data Science and Business Analytics. The original V9 dashboard contains ten interactive sections in Spanish. The application is deployed on Streamlit Community Cloud, and the controlled update pipeline has been validated on Windows and Linux (GitHub Actions).
+
+**[Interactive V9 dashboard](https://laliga-analytics-v9.streamlit.app/)** · [Public source code](https://github.com/pedroplatero/laliga-analytics-predictions)
+
+> **Data snapshot: 2 December 2026.** This is a fixed historical snapshot, not a live feed. Forecasts are conditional on information available at that cutoff. Future refreshes are manual, after a matchday, and depend on access to authorised, compatible data. Public access to the application remains subject to the outstanding third-party rights review.
 
 ## Highlights
 
 | Indicator | Result |
 |---|---:|
-| Completed matches processed (reviewed snapshot, 28 Nov 2026) | 4,642 |
+| Completed matches processed (snapshot, 2 Dec 2026) | 4,649 |
 | Historical first-division matches available for production training | 2,660 |
 | Engineered pre-match features / final ensemble feature union | 65 / 45 |
 | Final test accuracy / log loss | 51.84% / 0.97133 |
+| Current-season sequential retrospective accuracy / log loss (141 matches) | 54.61% / 0.95848 |
 | Season simulations per production update | 50,000 |
 | Historical backtesting simulations | 300,000 |
 | Reduction in mean final-points MAE vs. PPG baseline across six scenarios | 24.82% |
@@ -37,7 +42,7 @@ The local V9 dashboard contains ten sections and is operated through a validated
 | Modelos | Validation, test performance, calibration and interpretability |
 | Backtesting | Historical forecast evaluation, actual vs. projected results and uncertainty |
 
-The dashboard uses Streamlit and Plotly, with a red-and-white editorial visual identity, club-specific colours and locally stored graphical assets. Screenshots and a public demo will be added only after the relevant publication rights have been reviewed.
+The dashboard uses Streamlit and Plotly, with a red-and-white editorial visual identity, club-specific colours and graphical assets. The V9 application is deployed separately from the public source-code repository. The deployment repository is private; this does not itself grant rights to use or redistribute third-party data or images.
 
 ## Architecture
 
@@ -63,12 +68,12 @@ The update pipeline stages data in an isolated copy, runs validation checks and 
 
 ## Data sources and scope
 
-- **xGTables:** current-season fixtures, player statistics and standings.
-- **Football-Data.co.uk:** current and previous match-level data, including four complete second-division seasons.
+- **[xGTables](https://www.xgtables.io/):** current-season fixtures, player statistics and standings. Permission was received on 2 December 2026 for the described free, non-commercial portfolio project, with attribution to xGTables and Sportmonks. This permission is not a general redistribution licence or a guarantee of continued CSV access.
+- **[Football-Data.co.uk](https://www.football-data.co.uk/):** current and previous match-level data, including four complete second-division seasons.
 - **Historical match dataset (`matches_laliga.csv`):** first-division match and advanced-statistics records integrated with Football-Data. Its original provenance and redistribution terms must be confirmed before release.
-- **Sportmonks:** identifiers and graphical assets used by the local interface; rights to redistribute images are not assumed.
+- **[Sportmonks](https://www.sportmonks.com/):** data provider credited alongside xGTables; identifiers and graphical assets used by the interface. Rights to redistribute images are not assumed.
 
-The reviewed snapshot includes 2,660 historical first-division matches (2019/20–2025/26), 1,848 historical second-division matches (2022/23–2025/26), 134 completed current-season matches and 246 pending fixtures. The result cutoff is **28 November 2026**, from the successful update on 29 November 2026. These are recorded project results, not a live feed.
+The reviewed snapshot includes 2,660 historical first-division matches (2019/20–2025/26), 1,848 historical second-division matches (2022/23–2025/26), 141 completed current-season matches and 239 pending fixtures. The result cutoff is **2 December 2026**, from the successful data update on 3 December 2026. These are recorded project results, not a live feed.
 
 ETL normalises team identifiers, reconciles overlapping results, separates played and pending fixtures, validates primary/foreign keys and reconstructs standings from results. Missing advanced statistics are retained as missing values rather than fabricated. Provider feeds can be out of sync.
 
@@ -118,8 +123,8 @@ Team strength and recent form are frozen at the forecast cutoff; scheduled leagu
 | Validation 2024/25 | Ensemble | 54.47% | 0.97144 | 0.57670 |
 | Test 2025/26 | Ensemble | 51.84% | 0.97133 | 0.57596 |
 | Test 2025/26 | Frequency baseline | 48.95% | 1.05040 | 0.63285 |
-| 2026/27, 134 played matches | Ensemble | 54.48% | 0.96416 | 0.56963 |
-| 2026/27, 134 played matches | Frequency baseline | 42.54% | 1.07975 | 0.65394 |
+| 2026/27, 141 played matches | Ensemble | 54.61% | 0.95848 | 0.56599 |
+| 2026/27, 141 played matches | Frequency baseline | 41.13% | 1.08650 | 0.65877 |
 
 Lower log loss and Brier scores are better. The multiclass Brier score sums squared probability errors across the three outcomes before averaging matches. The ensemble improves the test log loss relative to historical class frequencies, but draws remain difficult to predict as the most likely class. Current-season metrics refer to sequential retrospective evaluation at the reviewed cutoff, not independently archived live predictions.
 
@@ -143,14 +148,13 @@ The six scenarios share teams and seasons and should not be treated as independe
 
 ## Repository structure
 
-Key paths of the local implementation (a complete repository audit is pending):
+Key paths of the complete working implementation (not all local data and assets are included in the public repository):
 
 ```text
 ├── app.py                       # Streamlit navigation
 ├── main.py                      # ETL entry point in the working project
 ├── actualizar_laliga.py          # Controlled update orchestration
-├── actualizar_laliga.cmd         # Windows launcher
-├── requirements.txt             # Dependencies (to be verified before release)
+├── requirements.txt             # Pinned direct dependencies
 ├── .streamlit/                  # Theme configuration
 ├── assets/                      # CSS and local graphical assets
 ├── notebooks/                   # Exploratory analysis
@@ -178,7 +182,7 @@ Key paths of the local implementation (a complete repository audit is pending):
 
 ## Local installation and operation
 
-Core stack: Python, pandas, NumPy, SciPy, scikit-learn, XGBoost, Streamlit and Plotly. The exact tested Python/dependency versions must be captured from the working environment before publication.
+Core stack: Python 3.15, pandas, NumPy, SciPy, scikit-learn, XGBoost, Streamlit and Plotly. Direct dependency versions are recorded in `requirements.txt`. The full integration pipeline passed a no-download, no-publication test in Windows and GitHub Actions (Linux); transitive dependency reproducibility is not guaranteed.
 
 From the complete local project root on Windows PowerShell:
 
@@ -197,13 +201,21 @@ Run a local integration test without downloading or publishing data:
 python actualizar_laliga.py --sin-descarga --no-publicar --batches 2 --simulations 1000
 ```
 
-Run a full update (50,000 grouped simulations):
+### Manual matchday refresh
+
+The scheduled Windows task and the daily GitHub Actions workflow are disabled. Automated xGTables CSV requests returned HTTP 404 in the 5 December 2026 cloud run. The deployed snapshot is retained until new compatible datasets can be obtained with authorisation.
+
+1. Obtain authorised, compatible CSVs after a completed matchday and place them in the expected `data/raw/` paths. Respect provider-specific access and download conditions.
+2. Close Streamlit and run the controlled pipeline (50,000 grouped simulations, no network downloads):
 
 ```powershell
-python actualizar_laliga.py
+python actualizar_laliga.py --sin-descarga
 ```
 
-The Windows Task Scheduler task is configured for 07:00 local time, using the existing virtual environment and an interactive logged-in session. It requires the machine and network to be available. The project is kept outside OneDrive to avoid the observed file-lock issue. Close Streamlit during manual publication to avoid reading partially switched datasets. Failed checks stop publication; filesystem or post-publication logging failures may still require manual recovery. Logs and backups are in `logs/actualizacion/`.
+3. Check `logs/actualizacion/ultima_correcta.json` for `success`, the actual `snapshot_date` and the number of completed matches. Without new inputs this command only recomputes the existing snapshot.
+4. Transfer only authorised, validated deployment outputs to the private deployment repository and verify the snapshot shown by Streamlit. Do not publish raw datasets or credentials to the public source-code repository.
+
+Failed checks stop publication; filesystem or post-publication logging failures may still require manual recovery. Logs and backups are in `logs/actualizacion/`. OneDrive synchronisation may cause file-lock conflicts; using a non-synchronised working directory is recommended.
 
 To reproduce the historical evaluation independently of production outputs:
 
@@ -217,8 +229,8 @@ python -m src.backtesting --seasons 2024/25 2025/26 --cuts 10 20 30 --simulation
 - No explicit injury, lineup, transfer or tactical information is modelled. Rest days refer to league fixtures rather than all competitions.
 - Provider delays and postponed fixtures may prevent a safe update. The current forecast requires both played and pending fixtures and a strictly ordered date cutoff.
 - More out-of-sample seasons, dynamic team-strength simulation and probabilistic baselines would strengthen season-level validation.
-- Production is currently tied to the 2026/27 season. Public deployment, dependency lock, data provenance and redistribution review remain pending.
+- Production is tied to the 2026/27 season and the 2 December 2026 snapshot. New authorised data access, full dependency locking, historical data provenance and outstanding third-party rights remain open.
 
 ## Attribution and usage
 
-Independent educational and portfolio project. Not affiliated with or endorsed by LaLiga, EA Sports, any football club or any data provider. Third-party datasets, logos, crests and photographs remain subject to their respective terms and rights. Local access or successful downloading does not imply permission to redistribute. No project-wide open-source licence has been selected yet. Review source-specific permissions and replace or omit restricted assets before public release.
+Independent educational and portfolio project. Not affiliated with or endorsed by LaLiga, EA Sports, any football club or any data provider. Third-party datasets, logos, crests and photographs remain subject to their respective terms and rights. Local access or successful downloading does not imply permission to redistribute. No project-wide open-source licence has been selected yet. The xGTables permission is limited to the described non-commercial portfolio use; it does not automatically cover other providers or third-party graphics. Review remaining source-specific permissions before enabling unrestricted public access.
