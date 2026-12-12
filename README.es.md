@@ -8,16 +8,21 @@
 
 Proyecto independiente de análisis futbolístico de extremo a extremo que combina datos históricos, estimación de probabilidades prepartido, simulación de temporadas y un dashboard interactivo. Su objetivo es cuantificar la incertidumbre de los resultados y la clasificación final, en lugar de producir predicciones deterministas.
 
-La versión local V9 contiene diez secciones y dispone de un pipeline de actualización validado en Windows. La interfaz está en español. El alojamiento público y la revisión de permisos de redistribución están pendientes.
+Proyecto independiente de portfolio desarrollado en el contexto de un máster en Big Data, Data Science y Business Analytics. La V9 original contiene diez secciones interactivas en español. La aplicación está desplegada en Streamlit Community Cloud y el pipeline de actualización controlada se ha validado en Windows y Linux (GitHub Actions).
+
+**[Dashboard interactivo V9](https://laliga-analytics-v9.streamlit.app/)** · [Código público](https://github.com/pedroplatero/laliga-analytics-predictions)
+
+> **Fecha de corte: 2 de diciembre de 2026.** Se trata de una fotografía fija de la temporada, no de datos en directo. Las predicciones están condicionadas a la información disponible en ese corte. Las futuras actualizaciones serán manuales, al finalizar una jornada y cuando se disponga de datos compatibles y autorizados. El acceso público a la aplicación queda sujeto a la revisión de los derechos de terceros pendientes.
 
 ## Resultados destacados
 
 | Indicador | Resultado |
 |---|---:|
-| Partidos con resultado procesados (corte revisado: 28/11/2026) | 4.642 |
+| Partidos con resultado procesados (corte: 02/12/2026) | 4.649 |
 | Partidos históricos de Primera disponibles para entrenar en producción | 2.660 |
 | Variables prepartido generadas / unión de variables del Ensemble final | 65 / 45 |
 | Accuracy / Log Loss en test final | 51,84% / 0,97133 |
+| Accuracy / Log Loss retrospectivos secuenciales 2026/27 (141 partidos) | 54,61% / 0,95848 |
 | Temporadas simuladas por actualización de producción | 50.000 |
 | Simulaciones en backtesting histórico | 300.000 |
 | Reducción del MAE medio de puntos finales frente al baseline PPG en seis escenarios | 24,82% |
@@ -37,7 +42,7 @@ La versión local V9 contiene diez secciones y dispone de un pipeline de actuali
 | Modelos | Validación, test, calibración e interpretabilidad |
 | Backtesting | Evaluación histórica, resultados reales frente a previstos e incertidumbre |
 
-La interfaz utiliza Streamlit y Plotly, con una identidad editorial roja y blanca, colores propios de los clubes y recursos gráficos locales. Las capturas y una demo pública se añadirán tras revisar los derechos de publicación correspondientes.
+La interfaz utiliza Streamlit y Plotly, con una identidad editorial roja y blanca, colores propios de los clubes y recursos gráficos. La V9 está desplegada de forma independiente del repositorio público de código. El repositorio de despliegue es privado; esta condición no concede por sí misma derechos de uso o redistribución de datos ni imágenes de terceros.
 
 ## Arquitectura
 
@@ -63,12 +68,12 @@ El pipeline ejecuta las etapas sobre una copia aislada de los datos, realiza val
 
 ## Fuentes de datos y alcance
 
-- **xGTables:** calendario, estadísticas de jugadores y clasificación de la temporada actual.
-- **Football-Data.co.uk:** datos de encuentros actuales e históricos, incluidas cuatro temporadas completas de Segunda.
+- **[xGTables](https://www.xgtables.io/):** calendario, estadísticas de jugadores y clasificación de la temporada actual. El 2 de diciembre de 2026 se recibió autorización para el proyecto gratuito y no comercial de portfolio descrito, con atribución a xGTables y Sportmonks. Esta autorización no constituye una licencia general de redistribución ni garantiza la continuidad del acceso a los CSV.
+- **[Football-Data.co.uk](https://www.football-data.co.uk/):** datos de encuentros actuales e históricos, incluidas cuatro temporadas completas de Segunda.
 - **Dataset histórico (`matches_laliga.csv`):** registros de Primera y estadísticas avanzadas integrados con Football-Data. Queda por confirmar su procedencia original y los permisos de redistribución.
-- **Sportmonks:** identificadores y recursos gráficos utilizados localmente; no se presupone permiso para redistribuir imágenes.
+- **[Sportmonks](https://www.sportmonks.com/):** proveedor de datos acreditado junto con xGTables; identificadores y recursos gráficos utilizados en la interfaz. No se presupone permiso para redistribuir imágenes.
 
-El corte revisado incluye 2.660 partidos históricos de Primera (2019/20–2025/26), 1.848 de Segunda (2022/23–2025/26), 134 partidos disputados de la temporada actual y 246 pendientes. La fecha de corte de resultados es el **28 de noviembre de 2026**, correspondiente a la actualización correcta del 29 de noviembre de 2026. Son resultados registrados del proyecto, no datos en directo.
+El corte revisado incluye 2.660 partidos históricos de Primera (2019/20–2025/26), 1.848 de Segunda (2022/23–2025/26), 141 partidos disputados de la temporada actual y 239 pendientes. La fecha de corte de resultados es el **2 de diciembre de 2026**, correspondiente a la actualización correcta de datos del 3 de diciembre de 2026. Son resultados registrados del proyecto, no datos en directo.
 
 El ETL normaliza identificadores, concilia marcadores coincidentes, separa encuentros jugados y pendientes, valida claves primarias y foráneas y reconstruye la clasificación. Las estadísticas avanzadas ausentes se conservan como valores nulos. Los proveedores pueden presentar desfases de actualización.
 
@@ -118,8 +123,8 @@ La fuerza y forma de los equipos permanecen congeladas en la fecha de corte; los
 | Validación 2024/25 | Ensemble | 54,47% | 0,97144 | 0,57670 |
 | Test 2025/26 | Ensemble | 51,84% | 0,97133 | 0,57596 |
 | Test 2025/26 | Baseline frecuencias | 48,95% | 1,05040 | 0,63285 |
-| 2026/27, 134 partidos jugados | Ensemble | 54,48% | 0,96416 | 0,56963 |
-| 2026/27, 134 partidos jugados | Baseline frecuencias | 42,54% | 1,07975 | 0,65394 |
+| 2026/27, 141 partidos jugados | Ensemble | 54,61% | 0,95848 | 0,56599 |
+| 2026/27, 141 partidos jugados | Baseline frecuencias | 41,13% | 1,08650 | 0,65877 |
 
 Cuanto menores sean Log Loss y Brier Score, mejor. El Brier multiclase suma los errores cuadráticos de probabilidad de los tres resultados antes de promediar partidos. El Ensemble mejora el Log Loss de test frente a las frecuencias históricas, aunque los empates siguen siendo difíciles de acertar como clase más probable. Las métricas de temporada actual corresponden a una evaluación retrospectiva secuencial al corte revisado, no a predicciones en directo archivadas independientemente.
 
@@ -143,14 +148,13 @@ Los seis escenarios comparten equipos y temporadas y no deben considerarse obser
 
 ## Estructura del repositorio
 
-Rutas principales de la implementación local (pendiente de auditar el repositorio completo):
+Rutas principales de la implementación completa (no todos los datos y recursos locales forman parte del repositorio público):
 
 ```text
 ├── app.py                       # Navegacion Streamlit
 ├── main.py                      # Entrada ETL del proyecto operativo
 ├── actualizar_laliga.py          # Orquestacion de actualizacion controlada
-├── actualizar_laliga.cmd         # Lanzador Windows
-├── requirements.txt             # Dependencias (pendiente de verificar)
+├── requirements.txt             # Dependencias directas con versiones fijadas
 ├── .streamlit/                  # Configuracion visual
 ├── assets/                      # CSS y recursos graficos locales
 ├── notebooks/                   # Analisis exploratorio
@@ -178,7 +182,7 @@ Rutas principales de la implementación local (pendiente de auditar el repositor
 
 ## Instalación y ejecución local
 
-Tecnologías principales: Python, pandas, NumPy, SciPy, scikit-learn, XGBoost, Streamlit y Plotly. Antes de publicar se registrarán las versiones exactas de Python y dependencias del entorno operativo.
+Tecnologías principales: Python 3.15, pandas, NumPy, SciPy, scikit-learn, XGBoost, Streamlit y Plotly. Las versiones de las dependencias directas están registradas en `requirements.txt`. El pipeline completo superó una prueba de integración sin descargas ni publicación en Windows y GitHub Actions (Linux); la reproducibilidad de las dependencias transitivas no está garantizada.
 
 Desde la raíz del proyecto completo, en PowerShell de Windows:
 
@@ -197,13 +201,21 @@ Prueba local sin descargar ni publicar datos:
 python actualizar_laliga.py --sin-descarga --no-publicar --batches 2 --simulations 1000
 ```
 
-Actualización completa (50.000 simulaciones agrupadas):
+### Actualización manual por jornada
+
+La tarea programada de Windows y el workflow diario de GitHub Actions están desactivados. Las solicitudes automatizadas a los CSV de xGTables devolvieron HTTP 404 durante la ejecución en la nube del 5 de diciembre de 2026. Se conserva el corte desplegado hasta disponer de nuevos datasets compatibles y autorizados.
+
+1. Obtener los CSV compatibles y autorizados al finalizar una jornada y colocarlos en las rutas previstas de `data/raw/`. Respetar las condiciones de acceso y descarga de cada proveedor.
+2. Cerrar Streamlit y ejecutar el pipeline controlado (50.000 simulaciones agrupadas, sin descargas por red):
 
 ```powershell
-python actualizar_laliga.py
+python actualizar_laliga.py --sin-descarga
 ```
 
-La tarea del Programador de tareas de Windows está configurada a las 07:00, hora local, con el entorno virtual existente y sesión interactiva iniciada. Requiere que el equipo y la red estén disponibles. El proyecto se encuentra fuera de OneDrive para evitar el bloqueo de archivos observado. Se recomienda cerrar Streamlit durante la publicación manual para evitar lecturas durante el reemplazo de datos. Los fallos de validación detienen la publicación; los fallos del sistema de archivos o del registro posterior pueden requerir recuperación manual. Los registros y respaldos están en `logs/actualizacion/`.
+3. Comprobar `logs/actualizacion/ultima_correcta.json`: estado `success`, fecha real `snapshot_date` y número de partidos disputados. Sin nuevos datos de entrada, este comando solo recalcula el corte existente.
+4. Trasladar únicamente los resultados validados y autorizados al repositorio privado de despliegue y comprobar el corte mostrado por Streamlit. No publicar datos brutos ni credenciales en el repositorio público de código.
+
+Los fallos de validación detienen la publicación; los fallos del sistema de archivos o del registro posterior pueden requerir recuperación manual. Los registros y respaldos están en `logs/actualizacion/`. La sincronización de OneDrive puede causar bloqueos; se recomienda trabajar fuera de carpetas sincronizadas.
 
 Para reproducir la evaluación histórica sin sustituir las predicciones de producción:
 
@@ -217,8 +229,8 @@ python -m src.backtesting --seasons 2024/25 2025/26 --cuts 10 20 30 --simulation
 - No se modelan explícitamente lesiones, alineaciones, fichajes ni información táctica. Los días de descanso se refieren a encuentros ligueros, no a todas las competiciones.
 - Los desfases entre proveedores y aplazamientos pueden impedir una actualización segura. El motor actual exige partidos disputados y pendientes y un corte de fechas estrictamente ordenado.
 - Más temporadas fuera de muestra, simulación dinámica de fuerza y baselines probabilísticos reforzarían la evaluación.
-- La producción está ligada a la temporada 2026/27. El despliegue público, las versiones exactas de dependencias, la procedencia de datos y los derechos de redistribución siguen pendientes.
+- La producción está ligada a la temporada 2026/27 y al corte del 2 de diciembre de 2026. Siguen pendientes el acceso autorizado a datos nuevos, el bloqueo completo de dependencias, la procedencia del dataset histórico y los derechos de terceros restantes.
 
 ## Atribución y uso
 
-Proyecto independiente con finalidad educativa y de portfolio. No está afiliado ni respaldado por LaLiga, EA Sports, clubes o proveedores. Los datasets, logotipos, escudos y fotografías de terceros están sujetos a sus respectivos derechos y condiciones. El acceso local o la descarga correcta no implican permiso de redistribución. Todavía no se ha seleccionado una licencia de código para el conjunto del proyecto. Antes de publicar, deben revisarse los permisos de cada fuente y sustituirse u omitirse los recursos restringidos.
+Proyecto independiente con finalidad educativa y de portfolio. No está afiliado ni respaldado por LaLiga, EA Sports, clubes o proveedores. Los datasets, logotipos, escudos y fotografías de terceros están sujetos a sus respectivos derechos y condiciones. El acceso local o la descarga correcta no implican permiso de redistribución. Todavía no se ha seleccionado una licencia de código para el conjunto del proyecto. La autorización de xGTables se limita al uso no comercial de portfolio descrito y no cubre automáticamente otros proveedores o recursos gráficos de terceros. Deben revisarse los permisos restantes antes de habilitar el acceso público sin restricciones.
