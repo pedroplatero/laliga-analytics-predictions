@@ -90,7 +90,8 @@ def point_comparison(d):
     fig.add_scatter(x=xs,y=ys,mode='lines',line=dict(color='#F7B4B1',width=2),name='P05–P95',hoverinfo='skip')
     fig.add_scatter(x=d.actual_points,y=d.mean_points,mode='markers',name='Ensemble',marker=dict(color=d.color,size=11,line=dict(color='white',width=1)),text=d.team_name,hovertemplate='%{text}<br>Real: %{x:.0f}<br>Previsto: %{y:.2f}<extra></extra>')
     for r in d.itertuples():
-        if r.crest:
+        # Un escudo ausente puede convertirse en NaN; Plotly solo admite una imagen válida.
+        if isinstance(r.crest, str) and r.crest.startswith('data:image/'):
             fig.add_layout_image(dict(source=r.crest,x=r.actual_points,y=r.mean_points,xref='x',yref='y',sizex=(hi-lo)*.045,sizey=(hi-lo)*.045,xanchor='center',yanchor='bottom',layer='above'))
     fig.update_xaxes(title='Puntos reales',range=[lo,hi]);fig.update_yaxes(title='Puntos previstos',range=[lo,hi])
     fig.update_layout(legend=dict(orientation='h',y=1.12))
